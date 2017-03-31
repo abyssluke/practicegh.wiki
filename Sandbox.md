@@ -25,5 +25,17 @@
     * たまにプロフィールの場所を変更する。
 
 ### サブファイル
+* launchex.DoFilter.inc.php
+    * launchex.phpで利用するもの。特定単語の退避・復元処理、一人称置換、検閲処理などを行う。
 * ReplyPattern.php
-    * launchreply.phpで利用するもの。
+    * launchreply.phpで利用するもの。このファイルに定義されたパターンやユーザーに一致した場合、指定されたreplyを行う。
+* muska-core/callback.php
+    * トークンを取得するために使った簡単なスクリプト。
+
+### ライブラリ類
+以下のライブラリ類の作者についてはAUTHOR.md参照。
+
+* muska-core/twitterOAuth.php,OAuth.php
+    * twitterにOAuthでアクセスするためのライブラリ。
+* MutexFile.php
+    * Mutexをファイルで実現するライブラリ。
