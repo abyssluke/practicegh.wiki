@@ -1,0 +1,27 @@
+# muskabot
+ムスカBotのソースコードを公開します。
+ライセンスはMIT Licenseとします(twitterOAuthがMITなので合わせたとか言えない…)。
+公開してはマズイ箇所(OAuthのトークンやシークレットなど)があるためオリジナルとは若干異なります。予めご了承ください。
+
+## 各ファイルについて
+
+### メインファイル
+* launchex.php
+    * ほぼ一定時間おきにbombtter_rawのタイムラインを読みに行き、最近爆発したものに対して何かtweetする。
+    * 「ほぼ一定時間おき」なのはいわゆるWebCRONなため。
+    * たまに適当なことをtweetすることもある。
+* launchreply.php
+    * mentionsを読みに行き、自分宛にreplyが来ていた場合パターンに応じてreply返しをする。
+    * バルスだけはmentionでも反応する。
+    * 管理者の特定replyにより動作を開始・停止させることができる。
+* launchjust.php
+    * 毎時00分にCRONで呼び出されるスクリプト。時報をtweetする。
+    * 日をまたいだ場合、月日・曜日によっては特別tweetとなる場合がある。
+    * 特定のアニメの放送開始・終了時なども特別なtweetとなる場合がある。
+* launchhf.php
+    * 毎時30分にCRONで呼び出されるスクリプト。内容はlaunchjust.phpとほぼ同一。
+    * たまにプロフィールの場所を変更する。
+
+### サブファイル
+* ReplyPattern.php
+    * launchreply.phpで利用するもの。
